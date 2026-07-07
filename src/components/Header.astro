@@ -4,7 +4,7 @@ import Link from "@components/Link.astro";
 import { SITE } from "@consts";
 ---
 
-<header>
+<header class="pb-px">
   <Container>
     <div class="flex flex-wrap gap-y-2 justify-between">
       <Link href="/" underline={false}>
@@ -12,6 +12,9 @@ import { SITE } from "@consts";
           {SITE.NAME}
         </div>
       </Link>
+      <div class="font-light">
+        SR. FRONT-END DEVELOPER
+      </div>
     </div>
   </Container>
 </header>

@@ -1,8 +1,10 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import Link from "@components/Link.astro";
+import profilePicture from "@assets/profilePicture.jpeg";
 import { SITE, HOME, SOCIALS } from "@consts";
 
 const projects = (await getCollection("projects")).sort(
@@ -12,28 +14,27 @@ const projects = (await getCollection("projects")).sort(
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
-    <div class="space-y-16">
+    <div class="space-y-4">
       <section id="bio" class="animate space-y-6">
         <div class="flex flex-col sm:flex-row gap-6 items-start">
-          <img
-            src="/profilePicture.jpeg"
+          <Image
+            src={profilePicture}
             alt="Fernando De La Via"
+            width={192}
+            height={192}
             class="w-40 h-40 sm:w-48 sm:h-48 rounded-lg object-cover shrink-0"
           />
-          <p>
-            I'm a front-end developer with some backend experience in
-            JavaScript and TypeScript.
-            <br />
-            I studied Systems Engineering at
+          <p class="text-justify">
+            I'm a front-end developer with over 10 years of experience building for the web,
+            with a background in Systems Engineering from 
             <Link href="https://www.ucb.edu.bo/" external>
               Universidad Catolica Boliviana "San Pablo"
-            </Link>.
-            <br />
-            My hobbies are martial arts, comic books, videogames, listening to
-            music, and I'm also learning to play bass.
+            </Link>. 
+            Away from the keyboard, you'll find me training Brazilian jiu-jitsu, reading comics,
+            gaming, digging into new music, or learning to play the bass.
           </p>
         </div>
-        <div class="grid grid-cols-2 gap-4 max-w-sm">
+        <div class="grid grid-cols-3 gap-4">
           <div>
             <h5 class="font-semibold text-black dark:text-white mb-2">
               Technical skills
@@ -43,7 +44,7 @@ const projects = (await getCollection("projects")).sort(
               <li>CSS</li>
               <li>SCSS</li>
               <li>JavaScript</li>
-              <li>TypeScript</li>
+              
             </ul>
           </div>
           <div>
@@ -51,11 +52,21 @@ const projects = (await getCollection("projects")).sort(
               &nbsp;
             </h5>
             <ul class="list-disc list-inside space-y-1">
+              <li>TypeScript</li>
               <li>Angularjs</li>
               <li>React</li>
               <li>Extjs</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-semibold text-black dark:text-white mb-2">
+              &nbsp;
+            </h5>
+            <ul class="list-disc list-inside space-y-1">
               <li>jQuery</li>
               <li>Bootstrap</li>
+              <li>Nodejs</li>
+              <li>Express</li>  
             </ul>
           </div>
         </div>
