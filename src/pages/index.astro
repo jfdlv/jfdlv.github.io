@@ -1,0 +1,117 @@
+---
+import { getCollection } from "astro:content";
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import Link from "@components/Link.astro";
+import { SITE, HOME, SOCIALS } from "@consts";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <div class="space-y-16">
+      <section id="bio" class="animate space-y-6">
+        <div class="flex flex-col sm:flex-row gap-6 items-start">
+          <img
+            src="/profilePicture.jpeg"
+            alt="Fernando De La Via"
+            class="w-40 h-40 sm:w-48 sm:h-48 rounded-lg object-cover shrink-0"
+          />
+          <p>
+            I'm a front-end developer with some backend experience in
+            JavaScript and TypeScript.
+            <br />
+            I studied Systems Engineering at
+            <Link href="https://www.ucb.edu.bo/" external>
+              Universidad Catolica Boliviana "San Pablo"
+            </Link>.
+            <br />
+            My hobbies are martial arts, comic books, videogames, listening to
+            music, and I'm also learning to play bass.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 max-w-sm">
+          <div>
+            <h5 class="font-semibold text-black dark:text-white mb-2">
+              Technical skills
+            </h5>
+            <ul class="list-disc list-inside space-y-1">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>SCSS</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-semibold text-black dark:text-white mb-2">
+              &nbsp;
+            </h5>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Angularjs</li>
+              <li>React</li>
+              <li>Extjs</li>
+              <li>jQuery</li>
+              <li>Bootstrap</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h5 class="font-semibold text-black dark:text-white mb-2">
+              Contact
+          </h5>
+          <ul class="flex flex-wrap gap-2">
+            {SOCIALS.map((SOCIAL) => (
+              <li class="flex gap-x-2 text-nowrap">
+                <Link
+                  href={SOCIAL.HREF}
+                  external
+                  aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}
+                >
+                  {SOCIAL.NAME}
+                </Link>
+                {"/"}
+              </li>
+            ))}
+            <li class="line-clamp-1">
+              <Link href={`mailto:${SITE.EMAIL}`} aria-label={`Email ${SITE.NAME}`}>
+                {SITE.EMAIL}
+              </Link>
+            </li>
+            <li>{"/"}</li>
+            <li>
+              {SITE.PHONE}
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="projects" class="animate space-y-6">
+        <h5 class="font-semibold text-black dark:text-white">Projects</h5>
+        <ul class="flex flex-col gap-4">
+          {projects.map((project) => (
+            <li class="flex flex-col gap-2 py-3 px-4 rounded-lg border border-black/15 dark:border-white/20">
+              <div class="font-semibold text-black dark:text-white">
+                {project.data.title}
+              </div>
+              <div class="text-sm">{project.data.description}</div>
+              <div class="flex gap-3 text-sm">
+                <Link href={project.data.repoURL} external>
+                  Github repo
+                </Link>
+                {project.data.demoURL && (
+                  <Link href={project.data.demoURL} external>
+                    Live demo
+                  </Link>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </Container>
+</PageLayout>
