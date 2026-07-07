@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: light)"><link rel="icon" type="image/x-icon" href="/favicon-light.svg"><meta name="generator" content="Astro v5.18.2"><!-- Font preloads --><link rel="preload" href="/_astro/inter-latin-400-normal.C38fXH4l.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/inter-latin-600-normal.LgqL8muc.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/lora-latin-400-normal.DnxXpLNu.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/lora-latin-600-normal.B-3RcLOQ.woff2" as="font" type="font/woff2" crossorigin><!-- Canonical URL --><link rel="canonical" href="https://jfdlv.github.io/"><!-- Primary Meta Tags --><title>Fernando&#39;s Portfolio | Julio Fernando De La Via</title><meta name="title" content="Fernando's Portfolio | Julio Fernando De La Via"><meta name="description" content="Front-end developer portfolio: bio and project showcase."><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://jfdlv.github.io/"><meta property="og:title" content="Fernando's Portfolio | Julio Fernando De La Via"><meta property="og:description" content="Front-end developer portfolio: bio and project showcase."><meta property="og:image" content="https://jfdlv.github.io/IMG_7591.jpg"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://jfdlv.github.io/"><meta property="twitter:title" content="Fernando's Portfolio | Julio Fernando De La Via"><meta property="twitter:description" content="Front-end developer portfolio: bio and project showcase."><meta property="twitter:image" content="https://jfdlv.github.io/IMG_7591.jpg"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CDGfc0hd.js"></script><script type="module">document.addEventListener("astro:before-swap",e=>[...e.newDocument.head.querySelectorAll('link[as="font"]')].forEach(o=>o.remove()));</script><script>
+  function init() {
+    preloadTheme();
+    onScroll();
+    animate();
+
+    const backToTop = document.getElementById("back-to-top");
+    backToTop?.addEventListener("click", (event) => scrollToTop(event));
+
+    const backToPrev = document.getElementById("back-to-prev");
+    backToPrev?.addEventListener("click", () => window.history.back());
+
+    const lightThemeButton = document.getElementById("light-theme-button");
+    lightThemeButton?.addEventListener("click", () => {
+      localStorage.setItem("theme", "light");
+      toggleTheme(false);
+    });
+
+    const darkThemeButton = document.getElementById("dark-theme-button");
+    darkThemeButton?.addEventListener("click", () => {
+      localStorage.setItem("theme", "dark");
+      toggleTheme(true);
+    });
+
+    const systemThemeButton = document.getElementById("system-theme-button");
+    systemThemeButton?.addEventListener("click", () => {
+      localStorage.setItem("theme", "system");
+      toggleTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+    });
+
+    window.matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", event => {
+        if (localStorage.theme === "system" || !localStorage.theme) {
+          toggleTheme(event.matches);
+        }
+      }
+    );
+
+    document.addEventListener("scroll", onScroll);
+  }
+
+  function animate() {
+    const animateElements = document.querySelectorAll(".animate");
+
+    animateElements.forEach((element, index) => {
+      setTimeout(() => {
+        element.classList.add("show");
+      }, index * 150);
+    });
+  }
+
+  function onScroll() {
+    if (window.scrollY > 0) {
+      document.documentElement.classList.add("scrolled");
+    } else {
+      document.documentElement.classList.remove("scrolled");
+    }
+  }
+
+  function scrollToTop(event) {
+    event.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+function toggleTheme(dark) {
+    const css = document.createElement("style");
+
+    css.appendChild(
+      document.createTextNode(
+        `* {
+             -webkit-transition: none !important;
+             -moz-transition: none !important;
+             -o-transition: none !important;
+             -ms-transition: none !important;
+             transition: none !important;
+          }
+        `,
+      )
+    );
+
+    document.head.appendChild(css);
+
+    if (dark) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+
+  window.getComputedStyle(css).opacity;
+    document.head.removeChild(css);
+  }
+
+  function preloadTheme() {
+    const userTheme = localStorage.theme;
+
+    if (userTheme === "light" || userTheme === "dark") {
+      toggleTheme(userTheme === "dark");
+    } else {
+      toggleTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => init());
+  document.addEventListener("astro:after-swap", () => init());
+  preloadTheme();
+</script><link rel="stylesheet" href="/_astro/index.CobKwfRS.css"></head> <body> <header> <div class="mx-auto max-w-screen-sm px-5">  <div class="flex flex-wrap gap-y-2 justify-between"> <a href="/" target="_self" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out">  <div class="font-semibold"> Julio Fernando De La Via </div>  </a> </div>  </div> </header> <main>  <div class="mx-auto max-w-screen-sm px-5">  <div class="space-y-16"> <section id="bio" class="animate space-y-6"> <div class="flex flex-col sm:flex-row gap-6 items-start"> <img src="/profilePicture.jpeg" alt="Fernando De La Via" class="w-40 h-40 sm:w-48 sm:h-48 rounded-lg object-cover shrink-0"> <p>
+I'm a front-end developer with some backend experience in
+            JavaScript and TypeScript.
+<br>
+I studied Systems Engineering at
+<a href="https://www.ucb.edu.bo/" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Universidad Catolica Boliviana "San Pablo"
+ </a>.
+<br>
+My hobbies are martial arts, comic books, videogames, listening to
+            music, and I'm also learning to play bass.
+</p> </div> <div class="grid grid-cols-2 gap-4 max-w-sm"> <div> <h5 class="font-semibold text-black dark:text-white mb-2">
+Technical skills
+</h5> <ul class="list-disc list-inside space-y-1"> <li>HTML</li> <li>CSS</li> <li>SCSS</li> <li>JavaScript</li> <li>TypeScript</li> </ul> </div> <div> <h5 class="font-semibold text-black dark:text-white mb-2">
+&nbsp;
+</h5> <ul class="list-disc list-inside space-y-1"> <li>Angularjs</li> <li>React</li> <li>Extjs</li> <li>jQuery</li> <li>Bootstrap</li> </ul> </div> </div> <div> <h5 class="font-semibold text-black dark:text-white mb-2">
+Contact
+</h5> <ul class="flex flex-wrap gap-2"> <li class="flex gap-x-2 text-nowrap"> <a href="https://github.com/jfdlv" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2" aria-label="Julio Fernando De La Via on GitHub"> GitHub </a> / </li><li class="flex gap-x-2 text-nowrap"> <a href="https://www.linkedin.com/in/fernandodlv35266579/" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2" aria-label="Julio Fernando De La Via on LinkedIn"> LinkedIn </a> / </li> <li class="line-clamp-1"> <a href="mailto:jf.delavia@gmail.com" target="_self" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2" aria-label="Email Julio Fernando De La Via"> jf.delavia@gmail.com </a> </li> <li>/</li> <li> (591) 78855598 </li> </ul> </div> </section> <section id="projects" class="animate space-y-6"> <h5 class="font-semibold text-black dark:text-white">Projects</h5> <ul class="flex flex-col gap-4"> <li class="flex flex-col gap-2 py-3 px-4 rounded-lg border border-black/15 dark:border-white/20"> <div class="font-semibold text-black dark:text-white"> Pacmen Project </div> <div class="text-sm">Small project that creates &quot;Pacmen&quot; as the user clicks on a &quot;add&quot; button, and then animates them as soon as the user clicks on the &quot;start game button&quot;. Done using vanilla javascript and html.</div> <div class="flex gap-3 text-sm"> <a href="https://github.com/jfdlv/pacmen" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Github repo
+ </a> <a href="https://jfdlv.github.io/pacmen/" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Live demo
+ </a> </div> </li><li class="flex flex-col gap-2 py-3 px-4 rounded-lg border border-black/15 dark:border-white/20"> <div class="font-semibold text-black dark:text-white"> Following Eyes </div> <div class="text-sm">Small project that tracks the mouse movement and animates a pair of eyes to follow that movement.</div> <div class="flex gap-3 text-sm"> <a href="https://github.com/jfdlv/following-eyes" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Github repo
+ </a> <a href="https://jfdlv.github.io/following-eyes/" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Live demo
+ </a> </div> </li><li class="flex flex-col gap-2 py-3 px-4 rounded-lg border border-black/15 dark:border-white/20"> <div class="font-semibold text-black dark:text-white"> Real Time Bus Tracker </div> <div class="text-sm">Tracks the position of massachusetts buses in real time, identifies each one with a different color.</div> <div class="flex gap-3 text-sm"> <a href="https://github.com/jfdlv/real-time-bus-tracker" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Github repo
+ </a> <a href="https://jfdlv.github.io/real-time-bus-tracker/" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Live demo
+ </a> </div> </li><li class="flex flex-col gap-2 py-3 px-4 rounded-lg border border-black/15 dark:border-white/20"> <div class="font-semibold text-black dark:text-white"> Circles in Motion </div> <div class="text-sm">Vanilla Javascript and HTML project, that animate a determined amount of circles to bounce off set limits and change colour with every bounce.</div> <div class="flex gap-3 text-sm"> <a href="https://github.com/jfdlv/circlesInMotion" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Github repo
+ </a> <a href="https://jfdlv.github.io/circlesInMotion/" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Live demo
+ </a> </div> </li><li class="flex flex-col gap-2 py-3 px-4 rounded-lg border border-black/15 dark:border-white/20"> <div class="font-semibold text-black dark:text-white"> Dnd5 Bestiary </div> <div class="text-sm">Small React project that uses open services to create a dnd(dungeons and dragons) 5 bestiary, it also lets you create a list of monsters, and see the monsters stats.</div> <div class="flex gap-3 text-sm"> <a href="https://github.com/jfdlv/dnd5-bestiary" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Github repo
+ </a> <a href="https://jfdlv.github.io/dnd5-bestiary/" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Live demo
+ </a> </div> </li><li class="flex flex-col gap-2 py-3 px-4 rounded-lg border border-black/15 dark:border-white/20"> <div class="font-semibold text-black dark:text-white"> Troika PDF creator </div> <div class="text-sm">Small React project to make the creation process of characters in troika rpg quicker. It generates a pdf file so that the user can print it and use it to play. This is an initial feature, the plan is to make a whole toolkit for game masters of this game.</div> <div class="flex gap-3 text-sm"> <a href="https://github.com/jfdlv/troika-pdf-creator" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Github repo
+ </a>  </div> </li><li class="flex flex-col gap-2 py-3 px-4 rounded-lg border border-black/15 dark:border-white/20"> <div class="font-semibold text-black dark:text-white"> BadBank </div> <div class="text-sm">Project that emulates how a withdraw and deposit works on a bank. It has a login that you need to use before you can use the withdraw and deposit features, the credentials that can be used are placed on the All Data tab.</div> <div class="flex gap-3 text-sm"> <a href="https://github.com/jfdlv/badbank" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Github repo
+ </a> <a href="https://fernando-delaviabankingapplication.s3.us-east-2.amazonaws.com/index.html#/" target="_blank" class="inline-block decoration-black/15 dark:decoration-white/30 hover:decoration-black/25 hover:dark:decoration-white/50 text-current hover:text-black hover:dark:text-white transition-colors duration-300 ease-in-out underline underline-offset-2"> 
+Live demo
+ </a> </div> </li> </ul> </section> </div>  </div>  </main> <footer class="animate"> <div class="mx-auto max-w-screen-sm px-5">  <div class="relative"> <div class="absolute right-0 -top-20"> <button id="back-to-top" class="relative group w-fit flex pl-8 pr-3 py-1.5 flex-nowrap rounded border border-black/15 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="absolute top-1/2 left-2 -translate-y-1/2 size-4 stroke-2 fill-none stroke-current rotate-90"> <line x1="5" y1="12" x2="19" y2="12" class="translate-x-2 group-hover:translate-x-0 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-in-out"></line> <polyline points="12 5 5 12 12 19" class="translate-x-1 group-hover:translate-x-0 transition-transform duration-300 ease-in-out"></polyline> </svg> <div class="text-sm">
+Back to top
+</div> </button> </div> </div> <div class="flex justify-between items-center"> <div>
+&copy; 2026 | Julio Fernando De La Via </div> <div class="flex flex-wrap gap-1 items-center"> <button id="light-theme-button" aria-label="Light theme" class="group size-8 flex items-center justify-center rounded-full"> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-black group-hover:dark:stroke-white transition-colors duration-300 ease-in-out"> <circle cx="12" cy="12" r="5"></circle> <line x1="12" y1="1" x2="12" y2="3"></line> <line x1="12" y1="21" x2="12" y2="23"></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line> <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line> <line x1="1" y1="12" x2="3" y2="12"></line> <line x1="21" y1="12" x2="23" y2="12"></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line> <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line> </svg> </button> <button id="dark-theme-button" aria-label="Dark theme" class="group size-8 flex items-center justify-center rounded-full"> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-black group-hover:dark:stroke-white transition-colors duration-300 ease-in-out"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> </button> <button id="system-theme-button" aria-label="System theme" class="group size-8 flex items-center justify-center rounded-full"> <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-black group-hover:dark:stroke-white transition-colors duration-300 ease-in-out"> <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect> <line x1="8" y1="21" x2="16" y2="21"></line> <line x1="12" y1="17" x2="12" y2="21"></line> </svg> </button> </div> </div>  </div> </footer> </body></html>
